@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  Електронний кабінет КТП522 по світлу — інформаційна сторінка міні-аплікації Telegram (GitHub Pages, репозиторій dacha-cabinet).
+  ВЕРСІЯ СТОРІНКИ: 1.0.0 (30.11.2026) — показується внизу сторінки («Версія сторінки …»).
+  Змінюючи файл, піднімайте версію в ТРЬОХ місцях: цей рядок, текст внизу сторінки (id="ver") і const PAGE_VERSION.
+  Історія: 1.0.0 — сторінка перенесена з Apps Script на GitHub Pages, щоб рахувати відкриття (кількість людей) у щотижневому зведенні;
+  відео (kabinet_svitlo_2.mp4) лежить поруч, у цьому ж репозиторії.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Електронний кабінет КТП522 по світлу</title>
+
+<style>
+  body{margin:0;background:#f4f7fb;color:#1c2b3a;font-family:-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:440px;margin:0 auto;padding:16px}
+  .card{padding:22px 18px;background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+  h1{font-size:21px;line-height:1.25;margin:0 0 6px;text-align:center}
+  .sub{margin:0 0 14px;text-align:center;font-size:15px;color:#4a5b6b}
+  .tag{display:block;width:max-content;margin:0 auto 16px;padding:5px 14px;border-radius:999px;background:#dff5e3;color:#14602b;font-weight:600;font-size:14px}
+  .video{width:100%;max-height:68vh;background:#000;border-radius:12px;display:block}
+  #verr{display:none;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff3cd;color:#7a5b00;font-size:14px;line-height:1.4}
+  h2{font-size:17px;margin:20px 0 8px}
+  ul{margin:0;padding-left:20px}
+  li{font-size:15.5px;line-height:1.45;margin:6px 0}
+  .note{margin-top:16px;padding:12px 14px;border-radius:12px;background:#eef4fb;font-size:15px;line-height:1.5}
+  .login{margin:14px 0 0;font-size:15px;line-height:1.5}
+  .ver{margin:14px 0 0;text-align:center;font-size:12px;color:#7a8794}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+  <h1>⚡ Електронний кабінет КТП522 по світлу</h1>
+  <p class="sub">Кабінет садівника: усе по ділянці в одному місці</p>
+  <span class="tag">Запущено</span>
+
+  <video id="v" class="video" controls playsinline preload="metadata"></video>
+  <div id="verr">Відео не вдалося завантажити. Спробуйте відкрити сторінку ще раз пізніше.</div>
+
+  <h2>Що можна робити</h2>
+  <ul>
+    <li><b>Ділянка на головній:</b> борг за світло, покази, остання оплата, тарифи.</li>
+    <li><b>Рахунок за кожен місяць</b> з розшифровкою.</li>
+    <li><b>Борг:</b> рахунок у PDF з реквізитами та QR-кодом для оплати в банку.</li>
+    <li><b>Оплата й квитанція:</b> повідомте про оплату й додайте фото квитанції.</li>
+    <li><b>Заявка:</b> лампочка, лічильник, звірка. Статус заявки видно в кабінеті.</li>
+  </ul>
+
+  <p class="login"><b>Вхід</b> - логін та пароль і детальну інструкцію надішле адміністратор.</p>
+
+  <div class="note">З питань підключення садівників не з КТП522 пишіть тут, у коментарях під будь-якою розсилкою в каналі «МОЯ ДАЧА Інформканал».</div>
+  <p class="ver" id="ver">Версія сторінки 1.0.0 (30.11.2026)</p>
+</div></div>
+<script>
+"use strict";
+var API_URL = "https://script.google.com/macros/s/AKfycbzxymDp66D5HwsPivSfKU3FBc0a0pQXMEWknC-slrBHMl7hldZNi4Ajw_k9l3aT8aKhVg/exec";
+var PAGE_VERSION = "1.0.0 (30.11.2026)";
+var VIDEO_URL = "kabinet_svitlo_2.mp4";   // файл лежить поруч, у репозиторії dacha-cabinet. Змінюється лише тут
+var tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+var v = document.getElementById("v");
+v.addEventListener("error", function () { document.getElementById("verr").style.display = "block"; }, true);
+v.src = VIDEO_URL;
+// Повідомляємо сервісу «Погода на дачі» про відкриття (для щотижневого зведення). Без даних Telegram відкриття не рахується.
+try {
+  fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, keepalive: true,
+    body: JSON.stringify({ action: "hit", app: "light", initData: (tg && tg.initData) || "" }) }).catch(function () {});
+} catch (e) {}
+</script>
+</body>
+</html>
